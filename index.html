@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>bwspring</title>
+        <meta name="description" content="blackwhitespring — instant respring for iOS devices"/>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta property="og:title" content="bwspring">
+        <meta property="og:description" content="instant respring for iOS devices">
+        <meta property="og:url" content="https://jailbreak.party/respring">
+        <meta name="theme-color" content="#000000">
+        <style>
+            * {
+                box-sizing: border-box;
+                -webkit-tap-highlight-color: transparent;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                min-height: 100dvh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+                color: #fff;
+                background: #000;
+            }
+            main {
+                width: min(100%, 360px);
+                text-align: center;
+            }
+            .mark {
+                width: 64px;
+                height: 64px;
+                margin: 0 auto 26px;
+                display: grid;
+                place-items: center;
+                border: 1px solid #fff;
+                border-radius: 50%;
+            }
+            .mark svg { width: 28px; height: 28px; }
+            h1 {
+                margin: 0;
+                font-size: 44px;
+                font-weight: 650;
+                letter-spacing: -2px;
+            }
+            .subtitle {
+                margin: 12px 0 0;
+                font-size: 15px;
+                line-height: 1.5;
+                color: rgba(255,255,255,0.55);
+            }
+            .line {
+                width: 36px;
+                height: 1px;
+                margin: 28px auto;
+                background: rgba(255,255,255,0.35);
+            }
+            button {
+                font-family: inherit;
+                cursor: pointer;
+            }
+            #respringButton {
+                width: 100%;
+                padding: 17px 24px;
+                border: 1px solid #fff;
+                border-radius: 999px;
+                font-size: 17px;
+                font-weight: 650;
+                color: #000;
+                background: #fff;
+                transition: transform 0.15s ease, opacity 0.15s ease;
+            }
+            #respringButton:active { transform: scale(0.97); }
+            #respringButton.counting {
+                color: #fff;
+                background: #000;
+            }
+            #respringButton:disabled { opacity: 0.45; }
+            .status {
+                margin-top: 16px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 12px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: rgba(255,255,255,0.45);
+            }
+            .log {
+                margin-top: 22px;
+                padding: 13px 14px;
+                max-height: 118px;
+                overflow-y: auto;
+                text-align: left;
+                border: 1px solid rgba(255,255,255,0.18);
+                border-radius: 16px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 12px;
+                line-height: 1.6;
+                color: rgba(255,255,255,0.72);
+            }
+            .credit {
+                margin-top: 24px;
+                font-size: 12px;
+                color: rgba(255,255,255,0.35);
+            }
+            .overlay {
+                position: fixed;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                padding: 22px;
+                background: rgba(0,0,0,0.82);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease;
+            }
+            .overlay.show {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .warning {
+                width: min(100%, 340px);
+                padding: 30px 24px 22px;
+                text-align: center;
+                color: #000;
+                background: #fff;
+                border-radius: 28px;
+                transform: translateY(12px);
+                transition: transform 0.2s ease;
+            }
+            .overlay.show .warning { transform: translateY(0); }
+            .warning .symbol {
+                font-size: 34px;
+                font-weight: 300;
+                line-height: 1;
+            }
+            .warning h2 {
+                margin: 16px 0 0;
+                font-size: 26px;
+                letter-spacing: -1px;
+            }
+            .warning p {
+                margin: 12px 0 0;
+                font-size: 15px;
+                line-height: 1.5;
+                color: rgba(0,0,0,0.58);
+            }
+            .warningButtons {
+                display: grid;
+                gap: 10px;
+                margin-top: 24px;
+            }
+            #confirmButton {
+                padding: 16px;
+                border: 1px solid #000;
+                border-radius: 999px;
+                font-size: 16px;
+                font-weight: 650;
+                color: #fff;
+                background: #000;
+            }
+            #cancelButton {
+                padding: 15px;
+                border: 1px solid rgba(0,0,0,0.22);
+                border-radius: 999px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #000;
+                background: #fff;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <div class="mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                    <path d="M21 3v6h-6"/>
+                </svg>
+            </div>
+
+            <h1>bwspring</h1>
+            <p class="subtitle">blackwhitespring<br>restart springboard from your browser</p>
+
+            <div class="line"></div>
+
+
+            <button id="respringButton">respring</button>
+            <div class="status" id="status">ready</div>
+
+            <div class="log" id="log"></div>
+
+            <div class="credit">method by @neonmodder123</div>
+        </main>
+
+        <div class="overlay" id="warningOverlay">
+            <section class="warning">
+                <div class="symbol">!</div>
+                <h2>are you sure?</h2>
+                <p>your screen will go black and springboard will restart<br><br>open apps may close and anything unsaved could be lost</p>
+                <div class="warningButtons">
+                    <button id="confirmButton">yes respring</button>
+                    <button id="cancelButton">cancel</button>
+                </div>
+            </section>
+        </div>
+
+        <!--  big credit to @neonmodder123  -->
+        <iframe id="frame" style="width: 1px;height: 1px;border: 0;position: absolute;" srcdoc="" sandbox="allow-forms allow-modals allow-scripts allow-same-origin"></iframe>
+
+        <script>
+            const frame = document.getElementById('frame');
+            const button = document.getElementById('respringButton');
+            const status = document.getElementById('status');
+            const overlay = document.getElementById('warningOverlay');
+            const confirmButton = document.getElementById('confirmButton');
+            const cancelButton = document.getElementById('cancelButton');
+            const logBox = document.getElementById('log');
+
+            let counting = false;
+            let finished = false;
+            let countdownTimer = null;
+
+            function log(message) {
+                const time = new Date().toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                const line = document.createElement('div');
+                line.textContent = '[' + time + '] ' + message;
+                logBox.appendChild(line);
+                logBox.scrollTop = logBox.scrollHeight;
+            }
+
+            const respringScript = `
+                <html>
+                <body>
+                    <script>
+                        const container = document.createElement('div');
+                        container.style.cssText = 'perspective: 1px; perspective-origin: 9999999% 9999999%;';
+                        document.body.appendChild(container);
+    
+                        for (let i = 0; i < 500; i++) {
+                            let d = document.createElement('div');
+                            d.style.cssText = 'position: absolute; width: 100vw; height: 100vh; backdrop-filter: blur(100px); -webkit-backdrop-filter: blur(100px); transform: translate3d(100000px, 100000px, ' + i + 'px) rotateY(90deg);';
+                            container.appendChild(d);
+                        }
+    
+                        setInterval(() => {
+                            navigator.share({ title: 'R', text: 'R'.repeat(100000) }).catch(() => {});
+                            let x = new Uint8Array(1024 * 1024 * 10);
+                            crypto.getRandomValues(x);
+                        }, 0);
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            function runRespring() {
+                finished = true;
+                counting = false;
+                button.disabled = true;
+                button.classList.remove('counting');
+                button.textContent = 'respringing';
+                status.textContent = 'working';
+                log('starting respring');
+                frame.srcdoc = respringScript;
+            }
+
+            function cancelCountdown() {
+                clearInterval(countdownTimer);
+                counting = false;
+                button.classList.remove('counting');
+                button.textContent = 'respring';
+                status.textContent = 'ready';
+                log('countdown cancelled');
+            }
+
+            function startCountdown() {
+                let seconds = 3;
+                counting = true;
+                button.classList.add('counting');
+                button.textContent = 'cancel (' + seconds + ')';
+                status.textContent = 'starting soon';
+                log('respring in ' + seconds + ' seconds');
+
+                countdownTimer = setInterval(() => {
+                    seconds--;
+                    if (seconds <= 0) {
+                        clearInterval(countdownTimer);
+                        runRespring();
+                    } else {
+                        button.textContent = 'cancel (' + seconds + ')';
+                        log('respring in ' + seconds + ' seconds');
+                    }
+                }, 1000);
+            }
+
+            button.addEventListener('click', () => {
+                if (finished) return;
+                if (counting) {
+                    cancelCountdown();
+                    return;
+                }
+                overlay.classList.add('show');
+                log('warning shown');
+            });
+
+            cancelButton.addEventListener('click', () => {
+                overlay.classList.remove('show');
+                log('respring cancelled');
+            });
+
+            overlay.addEventListener('click', event => {
+                if (event.target === overlay) {
+                    overlay.classList.remove('show');
+                    log('warning closed');
+                }
+            });
+
+            confirmButton.addEventListener('click', () => {
+                overlay.classList.remove('show');
+                log('warning accepted');
+                startCountdown();
+            });
+
+            window.addEventListener('online', () => log('connection back online'));
+            window.addEventListener('offline', () => log('connection went offline'));
+
+            log('page loaded');
+            log('waiting for you');
+        </script>
+    </body>
+</html>
