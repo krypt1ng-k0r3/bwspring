@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#000"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="#fff" stroke-width="22"/>
-  <path d="M256 150a106 106 0 1 1-75 31" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
-  <path d="M168 118v78h78" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <clipPath id="round">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+    <clipPath id="topLeft">
+      <polygon points="0,0 512,0 0,512"/>
+    </clipPath>
+    <clipPath id="bottomRight">
+      <polygon points="512,0 512,512 0,512"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <polygon points="0,0 512,0 0,512" fill="#000"/>
+    <polygon points="512,0 512,512 0,512" fill="#fff"/>
+    <text x="256" y="385" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="370" font-weight="700" fill="#fff" clip-path="url(#topLeft)">b</text>
+    <text x="256" y="385" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="370" font-weight="700" fill="#000" clip-path="url(#bottomRight)">b</text>
+  </g>
 </svg>
