@@ -13,7 +13,7 @@
   <g clip-path="url(#round)">
     <polygon points="0,0 512,0 0,512" fill="#000"/>
     <polygon points="512,0 512,512 0,512" fill="#fff"/>
-    <text x="256" y="380" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="340" font-weight="700" fill="#fff" clip-path="url(#topLeft)">B</text>
-    <text x="256" y="380" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="340" font-weight="700" fill="#000" clip-path="url(#bottomRight)">B</text>
+    <text x="256" y="385" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="370" font-weight="700" fill="#fff" clip-path="url(#topLeft)">b</text>
+    <text x="256" y="385" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="370" font-weight="700" fill="#000" clip-path="url(#bottomRight)">b</text>
   </g>
 </svg>
